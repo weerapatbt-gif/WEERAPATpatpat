@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ร้านไอติมแห่งชาติ | National Ultra-Luxury Ice Cream</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Prompt:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Prompt', 'sans-serif'],
+                        luxury: ['Cinzel', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .gold-glow { text-shadow: 0 0 15px rgba(245, 158, 11, 0.5); }
+        .premium-card { transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); }
+        .premium-card:hover { transform: translateY(-6px); box-shadow: 0 20px 40px rgba(245, 158, 11, 0.15); }
+    </style>
+</head>
+<body class="bg-stone-950 text-stone-100 antialiased min-h-screen flex flex-col justify-between">
+
+    <div>
+        <section class="relative h-[45vh] flex flex-col justify-center items-center text-center bg-cover bg-center border-b border-amber-500/20" style="background-image: linear-gradient(to bottom, rgba(12, 10, 9, 0.7), #0c0a09), url('https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=1200&q=80');">
+            <div class="space-y-3 px-4">
+                <span class="text-amber-400 font-luxury tracking-widest text-xs sm:text-sm uppercase bg-amber-500/10 px-4 py-1.5 rounded-full border border-amber-500/30">The Ultimate Gastronomy</span>
+                <h1 class="text-5xl sm:text-7xl font-bold font-luxury text-amber-400 gold-glow tracking-wide mt-2">ร้านไอติมแห่งชาติ</h1>
+                <p class="text-stone-400 text-xs sm:text-sm max-w-md mx-auto font-light">สัมผัสประสบการณ์ไอศกรีมรังสรรค์จากวัตถุดิบที่หายากที่สุดในโลก ราคาเริ่มต้น 1,500 บาท</p>
+            </div>
+        </section>
+
+        <div class="max-w-7xl mx-auto px-4 mt-8">
+            <div class="bg-stone-900/60 backdrop-blur-md border border-stone-800 rounded-2xl p-4 max-w-md mx-auto shadow-xl flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-amber-400">
+                    <i class="fa-solid fa-user-tie text-base"></i>
+                </div>
+                <div class="flex-1">
+                    <label class="block text-[10px] text-amber-500/80 font-medium uppercase tracking-wider mb-0.5">ข้อมูลผู้สั่งซื้อ</label>
+                    <input type="text" id="customerName" required class="w-full bg-stone-950/80 border border-stone-800 rounded-lg px-3 py-1.5 text-sm text-amber-100 focus:outline-none focus:border-amber-500 transition-all placeholder-stone-600" placeholder="ระบุชื่อของคุณ หรือ หมายเลขโต๊ะ">
+                </div>
+            </div>
+        </div>
+
+        <main class="max-w-7xl mx-auto px-4 py-12">
+            <div class="flex items-center justify-between mb-8 border-b border-stone-800 pb-4">
+                <div class="flex items-center gap-2">
+                    <span class="w-2 h-2 rounded-full bg-amber-500"></span>
+                    <h2 class="text-sm font-semibold text-amber-400 font-luxury uppercase tracking-wider">Luxury Ice Cream Menu (50)</h2>
+                </div>
+                <span class="text-[11px] bg-stone-900 px-3 py-1 rounded-full text-stone-400 border border-stone-800">สกุลเงิน: บาท (THB)</span>
+            </div>
+
+            <div id="menuGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-6">
+                </div>
+        </main>
+    </div>
+
+    <section id="receiptSection" class="max-w-md mx-auto w-full px-4 pb-24 hidden">
+        <div class="bg-white text-stone-900 rounded-3xl p-6 shadow-2xl relative overflow-hidden font-mono text-xs border border-stone-200">
+            <div class="absolute top-0 left-0 right-0 h-2 bg-stone-200" style="clip-path: polygon(0% 100%, 5% 0%, 10% 100%, 15% 0%, 20% 100%, 25% 0%, 30% 100%, 35% 0%, 40% 100%, 45% 0%, 50% 100%, 55% 0%, 60% 100%, 65% 0%, 70% 100%, 75% 0%, 80% 100%, 85% 0%, 90% 100%, 95% 0%, 100% 100%);"></div>
+            
+            <div class="text-center my-4 space-y-1">
+                <h3 class="font-bold font-luxury text-base tracking-wider">ร้า น ไอ ติ ม แ ห่ ง ช า ติ</h3>
+                <p class="text-[9px] text-stone-500 tracking-widest">THE NATIONAL ULTRA-LUXURY ICE CREAM</p>
+                <p id="rcReceiptId" class="text-[10px] text-stone-400 pt-1">ID: #000000</p>
+            </div>
+
+            <hr class="border-dashed border-stone-300 my-3">
+            
+            <div class="space-y-1 text-[11px]">
+                <p class="flex justify-between"><span><strong>เวลาสั่งซื้อ:</strong></span> <span id="rcTime">00/00/00 00:00</span></p>
+                <p class="flex justify-between"><span><strong>ลูกค้า/โต๊ะ:</strong></span> <span id="rcCustomer">Guest</span></p>
+                <p class="flex justify-between"><span><strong>พิกัดร้านค้า:</strong></span> <span id="rcGeo" class="text-[10px] text-stone-500 truncate max-w-[180px]">กำลังระบุ...</span></p>
+            </div>
+
+            <hr class="border-dashed border-stone-300 my-3">
+            
+            <div class="space-y-2.5 my-2 min-h-[40px]" id="receiptItems">
+                </div>
+
+            <hr class="border-dashed border-stone-300 my-4">
+            
+            <div class="space-y-1 text-right text-sm">
+                <div class="flex justify-between font-bold text-base border-b border-stone-900 pb-1">
+                    <span>ยอดรวมสุทธิ (NET TOTAL):</span>
+                    <span id="rcTotal" class="text-amber-600 font-bold">฿0.00</span>
+                </div>
+                <p class="text-[9px] text-stone-400 text-center pt-5 tracking-wider">*** ขอบพระคุณที่ร่วมสัมผัสความหรูหราเหนือระดับ ***</p>
+            </div>
+        </div>
+    </section>
+
+    <div class="sticky bottom-0 w-full bg-stone-900/85 backdrop-blur-md border-t border-amber-500/20 py-4 px-6 shadow-2xl z-40">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="text-center sm:text-left">
+                <p class="text-[11px] text-stone-400 tracking-wider uppercase">ยอดรวมทั้งหมดในตะกร้า</p>
+                <p class="text-2xl font-bold text-amber-400 font-luxury" id="barTotalDisplay">฿ 0.00</p>
+            </div>
+            <button id="orderBtn" onclick="processOrder()" class="w-full sm:w-auto px-12 py-3.5 bg-gradient-to-r from-amber-400 to-amber-600 hover:from-amber-500 hover:to-amber-700 text-stone-950 font-semibold text-sm rounded-xl transition-all shadow-lg shadow-amber-500/20 active:scale-[0.98] flex items-center justify-center gap-2">
+                <i class="fa-solid fa-receipt text-base"></i>
+                <span>ส่งคำสั่งซื้อและออกใบเสร็จ</span>
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // 🚨 นำ Web App URL จาก Google Apps Script มาวางตรงนี้ครับ 🚨
+        const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwK3Tv6ZgF2R3NZcjoimn_34Y_LXOK7fqguEGshIYeEk0JnHUiDF5Zn2h-qLsuilHnd/exec';
+
+        // 🌟 คลังรูปภาพไอศกรีมหรูหราระดับโลก (รวมภาพที่คุณส่งมา + คัดสรรภาพพรีเมียมเพิ่มเติมไม่ซ้ำกัน)
+        const iceCreamImages = [
+            "https://www.womjapan.com/wp-content/uploads/2018/05/retina_maiko2.jpg", // ภาพที่ 1 ของคุณ (ซอฟต์เสิร์ฟทองคำเปลวเกียวโต)
+            "https://images.unsplash.com/photo-1540331547168-8b63109225b7?auto=format&fit=crop&w=500&q=80", // ภาพแทนจากลิงก์ที่ 2 (Frrrozen Haute Chocolate ไอติมทองคำแท้)
+            "https://img.wongnai.com/p/400x0/2015/06/12/cee6aebcf5cf4f8298e53237904ac776.jpg", // ภาพที่ 3 ของคุณ (ไอศกรีมแผ่นทองคำคานาซาว่า)
+            "https://d2eyvwjlgchbpf.cloudfront.net/media/magefan_blog/OCG_Jul_06-1.jpg", // ภาพที่ 4 ของคุณ (แท่งเจลาโต้เคลือบทองคำบริสุทธิ์)
+            "https://images.unsplash.com/photo-1579954115545-a95591f28bfc?auto=format&fit=crop&w=500&q=80", // เพิ่มเติม: สตรอว์เบอร์รีซอร์เบต์คริสตัลพรีเมียม
+            "https://images.unsplash.com/photo-1560008511-11c63416e52d?auto=format&fit=crop&w=500&q=80", // เพิ่มเติม: ทรัฟเฟิลช็อกโกแลตซันเดย์สูตรเข้มข้น
+            "https://images.unsplash.com/photo-1541783245831-57d6fb0926d3?auto=format&fit=crop&w=500&q=80", // เพิ่มเติม: ไอศกรีมไฟน์ไดนิ่งสไตล์ฝรั่งเศส
+            "https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=500&q=80"  // เพิ่มเติม: มิลค์เชกพาร์เฟต์ทริปเปิ้ลโอปอลช็อกโกแลต
+        ];
+
+        const bases = ["ทองคำเปลวบริสุทธิ์วานิลลา", "ไวท์ทรัฟเฟิลอิตาลีช็อกโกแลต", "แชมเปญ Dom Pérignon Sorbet", "คาเวียร์เกลือหิมาลายันมาดากัสการ์", "ซาฟรอนอีหร่านนมฮอกไกโด", "บลูเบอร์รี่ไวน์แดงบอร์โด", "แบล็คไดมอนด์มัทฉะเกรดพิธี", "ส้มยูซุราชวงศ์ญี่ปุ่นเกล็ดหิมะ"];
+        const formats = ["ซันเดย์สูตรวังหลวง", "เจลาโต้เนื้อสัมผัสทองคำ", "เชอร์เบทคริสตัลพรีเมียม", "ไอศกรีมทาวเวอร์เลเยอร์แก้ว", "พาร์เฟต์ทริปเปิ้ลโอปอล"];
+        
+        let products = [];
+        let cart = {};
+
+        function generateMenu() {
+            const grid = document.getElementById('menuGrid');
+            let baseIdx = 0, formatIdx = 0;
+            
+            for (let i = 1; i <= 50; i++) {
+                const name = `${bases[baseIdx]} ${formats[formatIdx]} (No.${i})`;
+                const price = Math.floor(Math.random() * 70 + 15) * 100;
+                const img = iceCreamImages[(i - 1) % iceCreamImages.length]; // วนลูปรูปภาพหรูหรา 8 ภาพไม่ให้ซ้ำกันติดๆ กัน
+
+                products.push({ id: i, name: name, price: price });
+                
+                const card = document.createElement('div');
+                card.className = "premium-card bg-stone-900 border border-stone-800/80 rounded-2xl overflow-hidden flex flex-col justify-between";
+                card.innerHTML = `
+                    <div class="h-44 overflow-hidden relative bg-stone-950">
+                        <img src="${img}" alt="${name}" class="w-full h-full object-cover opacity-90 hover:scale-110 transition-all duration-700" loading="lazy">
+                        <span class="absolute bottom-3 right-3 bg-stone-950/90 backdrop-blur-sm border border-amber-500/30 text-amber-400 font-luxury px-2.5 py-1 rounded-xl text-xs font-bold tracking-wide">฿${price.toLocaleString()}</span>
+                    </div>
+                    <div class="p-4 flex flex-col flex-grow justify-between gap-4">
+                        <h3 class="text-xs font-light text-stone-200 line-clamp-2 min-h-[2rem] leading-relaxed">${name}</h3>
+                        <div class="flex items-center justify-between pt-3 border-t border-stone-800/60">
+                            <span class="text-[10px] text-stone-500 uppercase tracking-wider">Quantity</span>
+                            <div class="flex items-center gap-2 bg-stone-950 px-2.5 py-1 rounded-xl border border-stone-800">
+                                <button onclick="updateQty(${i}, -1)" class="w-5 h-5 flex items-center justify-center text-stone-500 hover:text-amber-400 transition-all"><i class="fa-solid fa-minus text-[10px]"></i></button>
+                                <span id="qty-${i}" class="text-xs font-semibold w-5 text-center text-amber-400">0</span>
+                                <button onclick="updateQty(${i}, 1)" class="w-5 h-5 flex items-center justify-center text-stone-500 hover:text-amber-400 transition-all"><i class="fa-solid fa-plus text-[10px]"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                grid.appendChild(card);
+
+                baseIdx = (baseIdx + 1) % bases.length;
+                formatIdx = (formatIdx + 1) % formats.length;
+            }
+        }
+
+        function updateQty(id, change) {
+            if (!cart[id]) cart[id] = 0;
+            cart[id] += change;
+            if (cart[id] < 0) cart[id] = 0;
+            
+            document.getElementById(`qty-${id}`).innerText = cart[id];
+            calculateTotal();
+        }
+
+        function calculateTotal() {
+            let total = 0;
+            products.forEach(p => {
+                if (cart[p.id]) total += p.price * cart[p.id];
+            });
+            document.getElementById('barTotalDisplay').innerText = `฿ ${total.toLocaleString()}.00`;
+            return total;
+        }
+
+        function getGeoLocation() {
+            return new Promise((resolve) => {
+                if (!navigator.geolocation) resolve("ไม่รองรับ GPS");
+                navigator.geolocation.getCurrentPosition(
+                    (p) => resolve(`${p.coords.latitude}, ${p.coords.longitude}`),
+                    () => resolve("ไม่ได้เปิดสิทธิ์ GPS")
+                );
+            });
+        }
+
+        async function processOrder() {
+            const customerName = document.getElementById('customerName').value.trim();
+            const totalAmount = calculateTotal();
+
+            if (!customerName) {
+                Swal.fire({ icon: 'warning', title: 'กรุณาระบุข้อมูล', text: 'กรุณากรอกชื่อผู้สั่งซื้อ หรือ หมายเลขโต๊ะ ก่อนดำเนินการครับ', confirmButtonColor: '#F59E0B' });
+                return;
+            }
+            if (totalAmount === 0) {
+                Swal.fire({ icon: 'warning', title: 'เลือกสินค้า', text: 'กรุณาเลือกไอศกรีมพรีเมียมอย่างน้อย 1 รายการครับ', confirmButtonColor: '#F59E0B' });
+                return;
+            }
+
+            const orderBtn = document.getElementById('orderBtn');
+            orderBtn.disabled = true;
+            orderBtn.innerHTML = `<i class="fa-solid fa-spinner animate-spin"></i> <span>กำลังเข้ารหัสธุรกรรมสุดหรู...</span>`;
+
+            try {
+                const geo = await getGeoLocation();
+                const now = new Date();
+                const timestampStr = now.toLocaleDateString('th-TH') + ' ' + now.toLocaleTimeString('th-TH');
+                const receiptId = 'REC-' + Math.floor(100000 + Math.random() * 900000);
+
+                let orderDetailsText = [];
+                let receiptItemsHTML = "";
+                
+                products.forEach(p => {
+                    if (cart[p.id] > 0) {
+                        const itemSubtotal = p.price * cart[p.id];
+                        orderDetailsText.push(`${p.name} (x${cart[p.id]})`);
+                        receiptItemsHTML += `
+                            <div class="flex justify-between items-start gap-4 text-[11px]">
+                                <span class="text-stone-700 flex-1">${p.name} <br> <span class="text-stone-400 font-sans">จำนวน x${cart[p.id]}</span></span>
+                                <span class="font-bold text-stone-900">฿${itemSubtotal.toLocaleString()}</span>
+                            </div>
+                        `;
+                    }
+                });
+
+                const payload = {
+                    timestamp: timestampStr,
+                    receiptId: receiptId,
+                    customerName: customerName,
+                    orderItems: orderDetailsText.join(", "),
+                    totalPrice: totalAmount,
+                    geo: geo
+                };
+
+                if (APPS_SCRIPT_URL !== 'YOUR_APPS_SCRIPT_URL_HERE') {
+                    await fetch(APPS_SCRIPT_URL, {
+                        method: 'POST',
+                        mode: 'no-cors',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+                }
+
+                document.getElementById('receiptSection').classList.remove('hidden');
+                document.getElementById('rcReceiptId').innerText = `ID: #${receiptId}`;
+                document.getElementById('rcTime').innerText = timestampStr;
+                document.getElementById('rcCustomer').innerText = customerName;
+                document.getElementById('rcGeo').innerText = geo;
+                document.getElementById('receiptItems').innerHTML = receiptItemsHTML;
+                document.getElementById('rcTotal').innerText = `฿${totalAmount.toLocaleString()}.00`;
+
+                document.getElementById('receiptSection').scrollIntoView({ behavior: 'smooth' });
+
+                Swal.fire({
+                    icon: 'success',
+                    title: 'คำสั่งซื้อเสร็จสิ้น',
+                    text: `พิมพ์ใบเสร็จเลขที่ ${receiptId} และลงทะเบียนในระบบเรียบร้อยแล้ว`,
+                    confirmButtonColor: '#1C1917'
+                });
+
+                cart = {};
+                products.forEach(p => { document.getElementById(`qty-${p.id}`).innerText = "0"; });
+                calculateTotal();
+
+            } catch (error) {
+                Swal.fire({ icon: 'error', title: 'เกิดข้อผิดพลาด', text: 'ไม่สามารถติดต่อคลังข้อมูลได้ กรุณาเช็ค URL Apps Script', confirmButtonColor: '#EF4444' });
+            } finally {
+                orderBtn.disabled = false;
+                orderBtn.innerHTML = `<i class="fa-solid fa-receipt"></i> <span>ส่งคำสั่งซื้อและออกใบเสร็จ</span>`;
+            }
+        }
+
+        window.onload = generateMenu;
+    </script>
+</body>
+</html>
